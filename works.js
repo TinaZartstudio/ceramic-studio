@@ -21,13 +21,13 @@ const works = [
     "id": "C04",
     "title": "The Hollow Within",
     "status": "Available",
-    "price": 65
+    "price": 60
   },
   {
     "id": "C05",
     "title": "Entwined",
     "status": "Available",
-    "price": 75
+    "price": 80
   },
   {
     "id": "C06",
@@ -45,37 +45,37 @@ const works = [
     "id": "C08",
     "title": "Orbit",
     "status": "Available",
-    "price": 70
+    "price": 80
   },
   {
     "id": "C09",
     "title": "Quiet Horizons",
     "status": "Available",
-    "price": 40
+    "price": 45
   },
   {
     "id": "C10",
     "title": "The Secret Garden",
     "status": "Available",
-    "price": 185
+    "price": 200
   },
   {
     "id": "C11",
     "title": "Life on Another Planet",
     "status": "Available",
-    "price": 125
+    "price": 180
   },
   {
     "id": "C12",
     "title": "Wild Orchid",
     "status": "Available",
-    "price": 110
+    "price": 100
   },
   {
     "id": "C13",
     "title": "Midnight Blossom",
     "status": "Available",
-    "price": 80
+    "price": null
   },
   {
     "id": "C14",
@@ -97,21 +97,21 @@ const works = [
   },
   {
     "id": "C17",
-    "title": "Earth & Horizon",
+    "title": "Earth & Horizon(3 piece set)",
     "status": "Available",
-    "price": 150
+    "price": 110
   },
   {
     "id": "C18",
     "title": "The Garden Guardian",
     "status": "Available",
-    "price": 45
+    "price": 65
   },
   {
     "id": "C19",
     "title": "A Fish in Golden Waters",
     "status": "Available",
-    "price": 55
+    "price": 50
   },
   {
     "id": "C20",
@@ -123,13 +123,13 @@ const works = [
     "id": "C21",
     "title": "Indigo Koi (3-piece set)",
     "status": "Available",
-    "price": 150
+    "price": 120
   },
   {
     "id": "C22",
     "title": "Dumpling Feast",
     "status": "Available",
-    "price": 95
+    "price": 75
   },
   {
     "id": "C23",
@@ -141,19 +141,19 @@ const works = [
     "id": "C24",
     "title": "Feline Personalities (pair)",
     "status": "Available",
-    "price": 100
+    "price": 80
   },
   {
     "id": "S01",
     "title": "Architectural Tension",
     "status": "Available",
-    "price": 95
+    "price": 70
   },
   {
     "id": "S02",
     "title": "Bronze Architecture",
     "status": "Available",
-    "price": 85
+    "price": null
   },
   {
     "id": "S03",
@@ -163,9 +163,9 @@ const works = [
   },
   {
     "id": "S04",
-    "title": "Earth and Midnight",
+    "title": "Earth and Midnight(pair)",
     "status": "Available",
-    "price": 55
+    "price": 80
   },
   {
     "id": "S05",
@@ -175,15 +175,15 @@ const works = [
   },
   {
     "id": "S06",
-    "title": "Earth Impressions",
+    "title": "Earth Impressions(for two)",
     "status": "Available",
-    "price": 95
+    "price": 80
   },
   {
     "id": "S07",
     "title": "Seeds of Abundance — Seed I",
     "status": "Available",
-    "price": 180
+    "price": 150
   },
   {
     "id": "S08",
@@ -195,7 +195,7 @@ const works = [
     "id": "S09",
     "title": "Dormancy — Seed III",
     "status": "Available",
-    "price": 150
+    "price": 110
   },
   {
     "id": "S10",
@@ -231,6 +231,6 @@ const works = [
     "id": "S15",
     "title": "Unfolding",
     "status": "Available",
-    "price": 75
+    "price": 50
   }
 ];
