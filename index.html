@@ -1,8 +1,285 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tina Z Art Studio | Selected Works</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#302e29;font:16px/1.6 system-ui,sans-serif}header,main,footer{max-width:1150px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #d9d2c5}a{color:inherit}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(36px,6vw,72px);line-height:1.1;margin:25px 0} .hero{padding:45px 0;max-width:760px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button{background:transparent;border:1px solid #aaa294;padding:10px 16px;border-radius:30px;cursor:pointer;color:inherit}button.active{background:#302e29;color:white}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}article img,.placeholder{width:100%;aspect-ratio:4/5;object-fit:contain;background:#e8e2d7;display:block}.placeholder{display:grid;place-items:center;color:#746e63}article h3{font-size:23px;margin:12px 0 0}small{color:#696458}footer{margin-top:50px;border-top:1px solid #d9d2c5}nav a{margin-left:15px}html{scroll-behavior:smooth}#about{margin-top:70px;padding-top:32px;border-top:1px solid #d9d2c5;max-width:760px}#about p{margin:0 0 1.2em}#about h2{font-size:36px}#about h3{font-size:25px}nav a:focus-visible,button:focus-visible{outline:2px solid #756348;outline-offset:4px}</style><header><strong>TINA Z ART STUDIO</strong><nav><a href="#works">Works</a><a href="#about">About</a></nav></header><main><section class="hero"><small>SELECTED CERAMICS</small><h1>Between Form &amp; Imagination</h1><p>From painting to sculpture, my artistic practice explores the expressive possibilities of form, color, structure and space. I approach clay as a new artistic language, embracing both intentional composition and spontaneous discovery.</p></section><section id="works"><h2>Selected works</h2><div class="filters" id="filters"></div><div class="gallery" id="gallery"></div></section><section id="about"><small>ABOUT THE ARTIST</small><h2>A Parallel Universe</h2><h3>Artist Statement</h3>
-<p>My artistic journey began with painting. After more than fifteen years of studying painting at the Glassell School of Art and earning a Certificate of Achievement in Painting, I became curious about the mysterious possibilities of clay. Ceramics opened a new dimension of artistic expression—a language through which I could explore three-dimensional narratives and abstraction.</p>
-<p>Coming from a painting and drawing background, I initially approached ceramics through imagery, color and surface composition. As I developed a deeper understanding of the medium, my attention gradually expanded toward form, structure, spatial relationships and the dialogue between individual elements.</p>
-<p>My creative process moves between deliberate composition and spontaneous discovery. Some works begin with a carefully conceived design, while others emerge from unexpected encounters with materials. Even a discarded piece of clay can become the beginning of a new narrative, given another identity and a second life.</p>
-<p>Inspired by architecture, nature, philosophy, abstract painting, Indigenous art, music and cinema, I embrace experimentation as an essential part of my practice.</p>
-<p>Art is a parallel universe to my professional life—a space for curiosity, surprise, beauty, self-expression and inner dialogue. While analytical thinking may inform my approach to structure and composition, imagination remains the driving force.</p>
-<p>With deep respect for traditional pottery, my passion lies in the contemporary artistic possibilities of ceramics. I see craftsmanship as a means of realizing artistic ideas, while continually refining my technique and developing a distinctive visual language.</p>
-<h3>Artist Biography</h3><p>Tina Z is a Houston-based artist working across painting and ceramics. She studied painting at the Glassell School of Art for more than fifteen years, earning a Certificate of Achievement in Painting before expanding her artistic practice into ceramics.</p><p>Her current work explores contemporary ceramic sculpture, organic forms, architectural structures and abstraction. Drawing on her experience in two-dimensional art, she investigates the expressive relationships between color, form, texture and space.</p><p>With a professional background in science and engineering, she maintains an independent artistic practice driven by curiosity, experimentation and imagination.</p><h3>Painting Portfolio</h3><p>Selected paintings and drawings — coming soon.</p><p><a href="#works">Return to selected works</a></p></section></main><footer>Tina Z Art Studio · Painting & Ceramics</footer><script src="works.js"></script><script>const filters=['All','Available','Artist’s Collection','Studio Archive'];const gallery=document.querySelector('#gallery');const bar=document.querySelector('#filters');function render(filter){gallery.replaceChildren();for(const w of works.filter(w=>filter==='All'||w.status===filter)){const a=document.createElement('article');const img=document.createElement('img');img.src='images/'+w.id+'.jpeg';img.alt=w.title;img.loading='lazy';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='images/'+w.id+'.jpg';return}const p=document.createElement('div');p.className='placeholder';p.textContent='Photograph coming soon';img.replaceWith(p)};a.append(img);const h=document.createElement('h3');h.textContent=w.title;a.append(h);const s=document.createElement('small');s.textContent=w.id+' · '+w.status;a.append(s);if(w.status==='Available'){const p=document.createElement('p');p.textContent='$'+w.price;a.append(p)}gallery.append(a)}for(const b of bar.children)b.classList.toggle('active',b.textContent===filter)}for(const f of filters){const b=document.createElement('button');b.textContent=f;b.onclick=()=>render(f);bar.append(b)}render('All');</script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tina Z Art Studio | Selected Works</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f7f4ed;
+        color: #302e29;
+        font: 16px/1.6 system-ui, sans-serif
+    }
+
+    header,
+    main,
+    footer {
+        max-width: 1150px;
+        margin: auto;
+        padding: 28px
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #d9d2c5
+    }
+
+    a {
+        color: inherit
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: Georgia, serif;
+        font-weight: 400
+    }
+
+    h1 {
+        font-size: clamp(36px, 6vw, 72px);
+        line-height: 1.1;
+        margin: 25px 0
+    }
+
+    .hero {
+        padding: 45px 0;
+        max-width: 760px
+    }
+
+    .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 24px 0
+    }
+
+    button {
+        background: transparent;
+        border: 1px solid #aaa294;
+        padding: 10px 16px;
+        border-radius: 30px;
+        cursor: pointer;
+        color: inherit
+    }
+
+    button.active {
+        background: #302e29;
+        color: white
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 28px
+    }
+
+    article img,
+    .placeholder {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: contain;
+        background: #e8e2d7;
+        display: block
+    }
+
+    .placeholder {
+        display: grid;
+        place-items: center;
+        color: #746e63
+    }
+
+    article h3 {
+        font-size: 23px;
+        margin: 12px 0 0
+    }
+
+    small {
+        color: #696458
+    }
+
+    footer {
+        margin-top: 50px;
+        border-top: 1px solid #d9d2c5
+    }
+
+    nav a {
+        margin-left: 15px
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    #about {
+        margin-top: 70px;
+        padding-top: 32px;
+        border-top: 1px solid #d9d2c5;
+        max-width: 760px
+    }
+
+    #about p {
+        margin: 0 0 1.2em
+    }
+
+    #about h2 {
+        font-size: 36px
+    }
+
+    #about h3 {
+        font-size: 25px
+    }
+
+    nav a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #756348;
+        outline-offset: 4px
+    }
+
+    .art-date {
+        font-size: 13px;
+        color: #777;
+        font-style: italic;
+        margin-top: 4px;
+    }
+    .art-size {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.5;
+        margin: 4px 0 8px;
+    }
+</style>
+<header><strong>TINA Z ART STUDIO</strong>
+    <nav><a href="#works">Works</a><a href="#about">About</a>
+        <a href="#contact">Contact</a></nav>
+</header>
+<main>
+    <section class="hero"><small>SELECTED CERAMICS</small>
+        <h1>Between Form &amp; Imagination</h1>
+        <p>From painting to sculpture, my artistic practice explores the expressive possibilities of form, color,
+            structure and space. I approach clay as a new artistic language, embracing both intentional composition and
+            spontaneous discovery.</p>
+    </section>
+    <section id="works">
+        <h2>Selected works</h2>
+        <div class="filters" id="filters"></div>
+        <div class="gallery" id="gallery"></div>
+    </section>
+    <section id="about"><small>ABOUT THE ARTIST</small>
+        <h2>A Parallel Universe</h2>
+        <h3>Artist Statement</h3>
+        <p>My artistic journey began with painting. After more than fifteen years of studying painting at the Glassell
+            School of Art and earning a Certificate of Achievement in Painting, I became curious about the mysterious
+            possibilities of clay. Ceramics opened a new dimension of artistic expression—a language through which I
+            could explore three-dimensional narratives and abstraction.</p>
+        <p>Coming from a painting and drawing background, I initially approached ceramics through imagery, color and
+            surface composition. As I developed a deeper understanding of the medium, my attention gradually expanded
+            toward form, structure, spatial relationships and the dialogue between individual elements.</p>
+        <p>My creative process moves between deliberate composition and spontaneous discovery. Some works begin with a
+            carefully conceived design, while others emerge from unexpected encounters with materials. Even a discarded
+            piece of clay can become the beginning of a new narrative, given another identity and a second life.</p>
+        <p>Inspired by architecture, nature, philosophy, abstract painting, Indigenous art, music and cinema, I embrace
+            experimentation as an essential part of my practice.</p>
+        <p>Art is a parallel universe to my professional life—a space for curiosity, surprise, beauty, self-expression
+            and inner dialogue. While analytical thinking may inform my approach to structure and composition,
+            imagination remains the driving force.</p>
+        <p>With deep respect for traditional pottery, my passion lies in the contemporary artistic possibilities of
+            ceramics. I see craftsmanship as a means of realizing artistic ideas, while continually refining my
+            technique and developing a distinctive visual language.</p>
+        <h3>Artist Biography</h3>
+        <p>Tina Z is a Houston-based artist working across painting and ceramics. She studied painting at the Glassell
+            School of Art for more than fifteen years, earning a Certificate of Achievement in Painting before expanding
+            her artistic practice into ceramics.</p>
+        <p>Her current work explores contemporary ceramic sculpture, organic forms, architectural structures and
+            abstraction. Drawing on her experience in two-dimensional art, she investigates the expressive relationships
+            between color, form, texture and space.</p>
+        <p>With a professional background in science and engineering, she maintains an independent artistic practice
+            driven by curiosity, experimentation and imagination.</p>
+        <h3>Painting Portfolio</h3>
+        <p>Selected paintings and drawings — coming soon.</p>
+        <h3 id="contact">Contact</h3>
+<p>For inquiries about available artwork, exhibitions 
+or artistic collaborations, please contact me at 
+<a href="mailto:zhaotx@gmail.com">zhaotx@gmail.com</a>.
+</p>
+        <p><a href="#works">Return to selected works</a></p>
+    </section>
+</main>
+<footer>
+    Tina Z Art Studio · Painting &amp; Ceramics
+    <br>
+    <a href="mailto:zhaotx@gmail.com">zhaotx@gmail.com</a>
+  </footer>
+<script src="works.js"></script>
+<script>
+    const filters = ['All', 'Available', 'Artist’s Collection', 'Studio Archive'];
+    const gallery = document.querySelector('#gallery');
+    const bar = document.querySelector('#filters');
+
+    function render(filter) {
+        gallery.replaceChildren();
+        for (const w of works.filter(w => filter === 'All' || w.status === filter)) {
+            const a = document.createElement('article');
+            const img = document.createElement('img');
+            img.src = 'images/' + w.id + '.jpeg';
+            img.alt = w.title;
+            img.loading = 'lazy';
+            img.onerror = () => {
+                if (!img.dataset.fallback) {
+                    img.dataset.fallback = '1';
+                    img.src = 'images/' + w.id + '.jpg';
+                    return;
+                }
+                const p = document.createElement('div');
+                p.className = 'placeholder';
+                p.textContent = 'Photograph coming soon';
+                img.replaceWith(p);
+            };
+            a.append(img);
+            const h = document.createElement('h3');
+            h.textContent = w.title;
+            a.append(h);
+
+            if (w.completed) {
+                const date = document.createElement('div');
+                date.className = 'art-date';
+                date.textContent = w.completed;
+                a.append(date);
+            }
+            if (w.dimensions) {
+                const size = document.createElement('div');
+                size.className = 'art-size';
+                size.textContent = w.dimensions;
+                a.append(size);
+            }
+            const s = document.createElement('small');
+            s.textContent = w.id + ' · ' + w.status;
+            a.append(s);
+            if (w.status === 'Available') {
+                const p = document.createElement('p');
+                p.textContent = w.price != null ? '$' + w.price : 'Price upon inquiry';
+                a.append(p);
+            }
+            gallery.append(a);
+        }
+        for (const b of bar.children) {
+            b.classList.toggle('active', b.textContent === filter);
+        }
+    }
+    for (const f of filters) {
+        const b = document.createElement('button');
+        b.textContent = f;
+        b.onclick = () => render(f);
+        bar.append(b);
+    }
+    render('All');
+</script>
+
+
+</html>
